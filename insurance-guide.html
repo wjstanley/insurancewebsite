@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insurance, Simplified</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --color-bg: #ffffff;
+    --color-bg-secondary: #f7f7f5;
+    --color-text-primary: #1a1a18;
+    --color-text-secondary: #5f5e5a;
+    --color-text-tertiary: #888780;
+    --color-border: rgba(0,0,0,0.12);
+    --color-border-secondary: rgba(0,0,0,0.2);
+    --color-accent: #1D9E75;
+    --color-accent-light: #E1F5EE;
+    --color-accent-dark: #085041;
+    --color-accent-mid: #0F6E56;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #1c1c1a;
+      --color-bg-secondary: #242422;
+      --color-text-primary: #f0ede8;
+      --color-text-secondary: #a8a6a0;
+      --color-text-tertiary: #6e6d69;
+      --color-border: rgba(255,255,255,0.1);
+      --color-border-secondary: rgba(255,255,255,0.18);
+      --color-accent-light: #0a3d2b;
+      --color-accent-dark: #9FE1CB;
+      --color-accent-mid: #5DCAA5;
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text-primary);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .container { max-width: 780px; margin: 0 auto; padding: 0 1.5rem; }
+
+  header { padding: 3rem 0 2rem; border-bottom: 0.5px solid var(--color-border); }
+  .eyebrow { font-size: 12px; letter-spacing: 0.08em; color: var(--color-text-tertiary); text-transform: uppercase; margin-bottom: 0.75rem; }
+  h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 500; line-height: 1.2; margin-bottom: 1rem; }
+  h1 span { color: var(--color-accent); }
+  .hero-sub { font-size: 16px; color: var(--color-text-secondary); max-width: 560px; }
+
+  nav { display: flex; gap: 8px; flex-wrap: wrap; padding: 1.25rem 0; border-bottom: 0.5px solid var(--color-border); margin-bottom: 2rem; }
+  .nav-btn { font-size: 13px; padding: 6px 14px; border-radius: 20px; border: 0.5px solid var(--color-border-secondary); background: var(--color-bg); color: var(--color-text-secondary); cursor: pointer; transition: all 0.15s; font-family: inherit; }
+  .nav-btn:hover { background: var(--color-bg-secondary); color: var(--color-text-primary); }
+  .nav-btn.active { background: var(--color-accent); color: white; border-color: var(--color-accent); }
+
+  .section { display: none; padding-bottom: 3rem; }
+  .section.active { display: block; }
+
+  .section-title { font-size: 20px; font-weight: 500; margin-bottom: 0.5rem; }
+  .section-desc { font-size: 15px; color: var(--color-text-secondary); margin-bottom: 1.5rem; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+  .card { background: var(--color-bg); border: 0.5px solid var(--color-border); border-radius: var(--radius-lg); padding: 1rem 1.25rem; }
+  .card-accent { border-left: 3px solid var(--color-accent); }
+  .card-label { font-size: 11px; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.4rem; }
+  .card-title { font-size: 15px; font-weight: 500; margin-bottom: 0.4rem; }
+  .card-body { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+
+  .highlight-box { background: var(--color-accent-light); border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+  .highlight-box p { font-size: 14px; color: var(--color-accent-dark); line-height: 1.6; }
+  .highlight-box strong { color: var(--color-accent-mid); }
+
+  .pill { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 12px; font-weight: 500; margin-bottom: 8px; }
+  .pill-green { background: #E1F5EE; color: #085041; }
+  .pill-amber { background: #FAEEDA; color: #633806; }
+  .pill-blue { background: #E6F1FB; color: #0C447C; }
+
+  .card-featured { border: 2px solid var(--color-accent); }
+
+  .calc-section { background: var(--color-bg-secondary); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1rem; }
+  .calc-title { font-size: 15px; font-weight: 500; margin-bottom: 1rem; }
+  .calc-row { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+  .calc-label { font-size: 13px; color: var(--color-text-secondary); min-width: 160px; }
+  .calc-val { font-size: 13px; font-weight: 500; min-width: 60px; text-align: right; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+  @media (max-width: 500px) { .two-col { grid-template-columns: 1fr; } }
+
+  input[type=range] { flex: 1; accent-color: var(--color-accent); }
+
+  .result-box { background: var(--color-bg); border: 0.5px solid var(--color-border); border-radius: var(--radius-md); padding: 1rem; }
+  .result-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 0.5px solid var(--color-border); font-size: 14px; }
+  .result-row:last-child { border-bottom: none; font-weight: 500; font-size: 15px; padding-top: 12px; }
+  .result-label { color: var(--color-text-secondary); }
+  .winner { color: var(--color-accent); }
+
+  .tip-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem; }
+  .tip-item { display: flex; gap: 12px; align-items: flex-start; padding: 0.75rem 1rem; background: var(--color-bg); border: 0.5px solid var(--color-border); border-radius: var(--radius-md); }
+  .tip-icon { font-size: 18px; color: var(--color-accent); flex-shrink: 0; margin-top: 2px; }
+  .tip-text { font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; }
+  .tip-text strong { color: var(--color-text-primary); font-weight: 500; }
+
+  .glossary-grid { display: flex; flex-direction: column; gap: 8px; }
+  .glossary-item { padding: 0.75rem 1rem; background: var(--color-bg); border: 0.5px solid var(--color-border); border-radius: var(--radius-md); cursor: pointer; transition: border-color 0.15s; }
+  .glossary-item:hover { border-color: var(--color-border-secondary); }
+  .glossary-q { font-size: 14px; font-weight: 500; display: flex; justify-content: space-between; align-items: center; }
+  .glossary-a { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; margin-top: 8px; display: none; }
+  .glossary-item.open .glossary-a { display: block; }
+  .glossary-item.open .chevron { transform: rotate(180deg); }
+  .chevron { transition: transform 0.2s; font-size: 16px; color: var(--color-text-tertiary); }
+
+  footer { border-top: 0.5px solid var(--color-border); padding: 2rem 0; margin-top: 1rem; text-align: center; font-size: 13px; color: var(--color-text-tertiary); }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <p class="eyebrow">Your guide to healthcare</p>
+    <h1>Insurance, <span>simplified.</span></h1>
+    <p class="hero-sub">Healthcare doesn't have to be confusing or unaffordable. Learn the essentials, compare your options, and find ways to keep costs down.</p>
+  </header>
+
+  <nav>
+    <button class="nav-btn active" onclick="showSection('basics', this)">The basics</button>
+    <button class="nav-btn" onclick="showSection('plans', this)">Plan types</button>
+    <button class="nav-btn" onclick="showSection('calc', this)">Cost calculator</button>
+    <button class="nav-btn" onclick="showSection('tips', this)">Save money</button>
+    <button class="nav-btn" onclick="showSection('programs', this)">Gov. programs</button>
+    <button class="nav-btn" onclick="showSection('glossary', this)">Glossary</button>
+  </nav>
+
+  <!-- BASICS -->
+  <div id="basics" class="section active">
+    <p class="section-title">What you're actually paying for</p>
+    <p class="section-desc">Insurance has several costs that work together. Understanding each one helps you pick the right plan and avoid surprise bills.</p>
+    <div class="cards">
+      <div class="card card-accent">
+        <div class="card-label">Monthly cost</div>
+        <div class="card-title">Premium</div>
+        <div class="card-body">What you pay every month just to have coverage — whether you use healthcare or not. Like a subscription fee.</div>
+      </div>
+      <div class="card card-accent">
+        <div class="card-label">Before insurance kicks in</div>
+        <div class="card-title">Deductible</div>
+        <div class="card-body">The amount you pay out-of-pocket each year before your insurance starts sharing costs. A $1,000 deductible means you pay the first $1,000 yourself.</div>
+      </div>
+      <div class="card card-accent">
+        <div class="card-label">Per visit</div>
+        <div class="card-title">Copay</div>
+        <div class="card-body">A fixed fee you pay each time you use a service — like $20 every time you visit a doctor. Usually applies after your deductible is met.</div>
+      </div>
+      <div class="card card-accent">
+        <div class="card-label">Your yearly limit</div>
+        <div class="card-title">Out-of-pocket max</div>
+        <div class="card-body">The most you'll ever pay in a year. Once you hit this number, insurance covers 100% of everything. This is your safety net.</div>
+      </div>
+      <div class="card card-accent">
+        <div class="card-label">Shared cost %</div>
+        <div class="card-title">Coinsurance</div>
+        <div class="card-body">After your deductible, you and insurance split costs. With 80/20 coinsurance, insurance pays 80% and you pay 20% of each bill.</div>
+      </div>
+      <div class="card card-accent">
+        <div class="card-label">Provider network</div>
+        <div class="card-title">In-network vs out</div>
+        <div class="card-body">Doctors your insurer has deals with are "in-network" — much cheaper. Going out-of-network can cost 2–5x more or be uncovered entirely.</div>
+      </div>
+    </div>
+    <div class="highlight-box">
+      <p><strong>The key tradeoff:</strong> Lower monthly premium = higher deductible/costs when you need care. Higher premium = lower costs when you're sick. Healthy people often save with low-premium plans; people with ongoing conditions often benefit from higher-premium plans.</p>
+    </div>
+  </div>
+
+  <!-- PLANS -->
+  <div id="plans" class="section">
+    <p class="section-title">Choosing the right plan type</p>
+    <p class="section-desc">The three most common plan types each have different rules about which doctors you can see and how referrals work.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="pill pill-blue">Most restrictive</span>
+        <div class="card-title">HMO</div>
+        <div class="card-body">Must use doctors in the network. Need a referral from your primary care doctor to see a specialist. Usually the cheapest premiums. Best if you're healthy and want low monthly costs.</div>
+      </div>
+      <div class="card card-featured">
+        <span class="pill pill-green">Most flexible</span>
+        <div class="card-title">PPO</div>
+        <div class="card-body">See any doctor, in or out of network, without a referral. Higher premiums but maximum flexibility. Best if you have specific doctors you want to keep or need specialist access.</div>
+      </div>
+      <div class="card">
+        <span class="pill pill-amber">Tax advantage</span>
+        <div class="card-title">HDHP</div>
+        <div class="card-body">Very low premium but high deductible (usually $1,500+). Qualifies you for an HSA. Best if you're young, healthy, and want to save tax-free for future medical costs.</div>
+      </div>
+    </div>
+    <div class="highlight-box">
+      <p><strong>What's an HSA?</strong> A Health Savings Account lets you set aside pre-tax money for medical expenses. It rolls over year to year and grows with interest — essentially a tax-free medical savings fund. Only available with HDHP plans.</p>
+    </div>
+  </div>
+
+  <!-- CALCULATOR -->
+  <div id="calc" class="section">
+    <p class="section-title">Which plan actually costs less?</p>
+    <p class="section-desc">Compare two plans side by side based on how much healthcare you expect to use this year.</p>
+    <div class="calc-section">
+      <div class="calc-title">Your expected annual healthcare use</div>
+      <div class="calc-row">
+        <span class="calc-label">Doctor visits per year</span>
+        <input type="range" min="0" max="20" value="4" step="1" id="visits" oninput="updateCalc()">
+        <span class="calc-val" id="visits-out">4</span>
+      </div>
+      <div class="calc-row">
+        <span class="calc-label">Avg cost per visit ($)</span>
+        <input type="range" min="0" max="500" value="150" step="10" id="visitcost" oninput="updateCalc()">
+        <span class="calc-val" id="visitcost-out">$150</span>
+      </div>
+      <div class="calc-row">
+        <span class="calc-label">Other medical bills ($)</span>
+        <input type="range" min="0" max="5000" value="0" step="100" id="other" oninput="updateCalc()">
+        <span class="calc-val" id="other-out">$0</span>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="calc-section">
+        <div class="calc-title">Plan A — Low premium</div>
+        <div class="calc-row">
+          <span class="calc-label">Monthly premium ($)</span>
+          <input type="range" min="0" max="600" value="150" step="10" id="aP" oninput="updateCalc()">
+          <span class="calc-val" id="aP-out">$150</span>
+        </div>
+        <div class="calc-row">
+          <span class="calc-label">Deductible ($)</span>
+          <input type="range" min="0" max="8000" value="3000" step="100" id="aD" oninput="updateCalc()">
+          <span class="calc-val" id="aD-out">$3,000</span>
+        </div>
+      </div>
+      <div class="calc-section">
+        <div class="calc-title">Plan B — Higher premium</div>
+        <div class="calc-row">
+          <span class="calc-label">Monthly premium ($)</span>
+          <input type="range" min="0" max="600" value="350" step="10" id="bP" oninput="updateCalc()">
+          <span class="calc-val" id="bP-out">$350</span>
+        </div>
+        <div class="calc-row">
+          <span class="calc-label">Deductible ($)</span>
+          <input type="range" min="0" max="8000" value="500" step="100" id="bD" oninput="updateCalc()">
+          <span class="calc-val" id="bD-out">$500</span>
+        </div>
+      </div>
+    </div>
+    <div class="result-box" id="result-box"></div>
+  </div>
+
+  <!-- TIPS -->
+  <div id="tips" class="section">
+    <p class="section-title">Proven ways to lower your costs</p>
+    <p class="section-desc">Most people leave significant savings on the table simply because they don't know to ask. These strategies can save you hundreds to thousands per year.</p>
+    <ul class="tip-list">
+      <li class="tip-item"><i class="ti ti-pill tip-icon"></i><span class="tip-text"><strong>Ask for generics.</strong> Generic drugs are chemically identical to brand-name ones and can cost 80–90% less. Always ask your doctor "is there a generic for this?" before accepting a prescription.</span></li>
+      <li class="tip-item"><i class="ti ti-discount tip-icon"></i><span class="tip-text"><strong>Use GoodRx or similar apps.</strong> Even with insurance, GoodRx coupons are sometimes cheaper than your copay. Always compare before paying at the pharmacy.</span></li>
+      <li class="tip-item"><i class="ti ti-building-hospital tip-icon"></i><span class="tip-text"><strong>Use urgent care instead of the ER.</strong> An ER visit can cost $1,000–$3,000. Urgent care for the same issue is often $100–$200. Reserve the ER for true emergencies.</span></li>
+      <li class="tip-item"><i class="ti ti-map-pin tip-icon"></i><span class="tip-text"><strong>Always verify in-network status.</strong> Call your insurer before any appointment. Even if a hospital is in-network, the specific doctor treating you might not be.</span></li>
+      <li class="tip-item"><i class="ti ti-file-invoice-dollar tip-icon"></i><span class="tip-text"><strong>Negotiate your bills.</strong> Medical bills are often negotiable. Call the billing department and ask for a reduction, payment plan, or financial hardship discount. Hospitals frequently offer 20–40% off for self-pay patients who ask.</span></li>
+      <li class="tip-item"><i class="ti ti-checklist tip-icon"></i><span class="tip-text"><strong>Review your Explanation of Benefits (EOB).</strong> Medical billing errors are extremely common. Always review your EOB and dispute charges that don't match the care you received.</span></li>
+      <li class="tip-item"><i class="ti ti-pig-money tip-icon"></i><span class="tip-text"><strong>Max out your HSA.</strong> If you have an HDHP, contribute to your HSA every year. The money is pre-tax, grows tax-free, and never expires. It's essentially free money for future medical costs.</span></li>
+      <li class="tip-item"><i class="ti ti-stethoscope tip-icon"></i><span class="tip-text"><strong>Use free preventive care.</strong> Under the ACA, preventive services like annual checkups, screenings, and vaccines are 100% free with most plans. Take advantage of them — they catch problems before they get expensive.</span></li>
+    </ul>
+  </div>
+
+  <!-- PROGRAMS -->
+  <div id="programs" class="section">
+    <p class="section-title">Government programs you may qualify for</p>
+    <p class="section-desc">Millions of Americans are eligible for subsidized or free healthcare and don't know it. Here's what to look into.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="pill pill-green">Low income</span>
+        <div class="card-title">Medicaid</div>
+        <div class="card-body">Free or very low-cost coverage for people with limited income. Eligibility varies by state. In expanded states, single adults earning under ~$20,000/year often qualify. Check healthcare.gov to see if you qualify.</div>
+      </div>
+      <div class="card">
+        <span class="pill pill-blue">Age 65+</span>
+        <div class="card-title">Medicare</div>
+        <div class="card-body">Federal program for people 65+ or with certain disabilities. Part A covers hospital stays (usually free). Part B covers doctor visits. Part D covers prescriptions. Enroll on time to avoid penalties.</div>
+      </div>
+      <div class="card">
+        <span class="pill pill-amber">Marketplace</span>
+        <div class="card-title">ACA Subsidies</div>
+        <div class="card-body">If you buy insurance on healthcare.gov, you may qualify for subsidies that lower your monthly premium. Households earning up to 4x the federal poverty level can get help. Many people qualify for $0/month plans.</div>
+      </div>
+      <div class="card">
+        <span class="pill pill-green">Kids & families</span>
+        <div class="card-title">CHIP</div>
+        <div class="card-body">Children's Health Insurance Program covers kids in families who earn too much for Medicaid but can't afford private insurance. Low or no cost coverage for children under 19.</div>
+      </div>
+      <div class="card">
+        <span class="pill pill-blue">Community care</span>
+        <div class="card-title">Community Health Centers</div>
+        <div class="card-body">Federally qualified health centers provide care on a sliding fee scale based on income. No one is turned away. Find one near you at findahealthcenter.hrsa.gov.</div>
+      </div>
+      <div class="card">
+        <span class="pill pill-amber">Job loss</span>
+        <div class="card-title">COBRA</div>
+        <div class="card-body">If you lose employer coverage, COBRA lets you keep it temporarily — but you pay the full cost. Usually expensive, so compare against ACA marketplace plans first.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div id="glossary" class="section">
+    <p class="section-title">Quick reference glossary</p>
+    <p class="section-desc">Tap any term to see a plain-English definition.</p>
+    <div class="glossary-grid" id="glossary-list"></div>
+  </div>
+
+  <footer>
+    <p>Built as a free educational resource. Not financial or legal advice.</p>
+  </footer>
+</div>
+
+<script>
+  const terms = [
+    ["Premium", "The monthly amount you pay for your insurance plan, regardless of whether you use any healthcare that month."],
+    ["Deductible", "The amount you pay for covered services before your insurance company starts to pay. If your deductible is $1,000, you pay the first $1,000 of covered services yourself."],
+    ["Copay", "A fixed amount (e.g., $25) you pay for a covered healthcare service, usually when you receive the service."],
+    ["Coinsurance", "Your share of the costs of a covered service, calculated as a percentage. For example, 20% coinsurance means you pay 20% and insurance pays 80% after your deductible."],
+    ["Out-of-pocket maximum", "The most you have to pay for covered services in a plan year. After you reach this amount, your insurance pays 100% of covered services."],
+    ["In-network", "Providers, doctors, and hospitals that have a contract with your insurance company. Using in-network providers costs significantly less than going out-of-network."],
+    ["Formulary", "A list of prescription drugs covered by your insurance plan. Drugs are usually organized into tiers with different copay amounts."],
+    ["Prior authorization", "Approval from your insurer that you must get before receiving certain services or medications in order for them to be covered."],
+    ["Explanation of Benefits (EOB)", "A statement from your insurer showing what was billed, what they paid, and what you owe. It is not a bill, but you should review it for errors."],
+    ["Open enrollment", "A period during which you can sign up for or change your health insurance plan. Outside this window, you can only change plans if you have a qualifying life event."],
+    ["HSA (Health Savings Account)", "A tax-advantaged savings account available to people on high-deductible plans. Money goes in pre-tax, grows tax-free, and can be used tax-free for medical expenses."],
+    ["FSA (Flexible Spending Account)", "Similar to an HSA but typically offered through employers. Funds usually expire at year-end, so plan your spending carefully."],
+    ["Balance billing", "When an out-of-network provider bills you for the difference between their charge and what insurance pays. The No Surprises Act (2022) limits this in many situations."],
+    ["COBRA", "A federal law that lets you keep your employer health coverage for a limited time after leaving a job — but you pay the full premium yourself, which can be expensive."],
+  ];
+
+  const gl = document.getElementById('glossary-list');
+  terms.forEach(([term, def]) => {
+    const el = document.createElement('div');
+    el.className = 'glossary-item';
+    el.innerHTML = `<div class="glossary-q">${term}<i class="ti ti-chevron-down chevron"></i></div><div class="glossary-a">${def}</div>`;
+    el.addEventListener('click', () => el.classList.toggle('open'));
+    gl.appendChild(el);
+  });
+
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function fmt(n) { return '$' + Math.round(n).toLocaleString(); }
+
+  function updateCalc() {
+    const visits = +document.getElementById('visits').value;
+    const visitcost = +document.getElementById('visitcost').value;
+    const other = +document.getElementById('other').value;
+    const aP = +document.getElementById('aP').value;
+    const aD = +document.getElementById('aD').value;
+    const bP = +document.getElementById('bP').value;
+    const bD = +document.getElementById('bD').value;
+
+    document.getElementById('visits-out').textContent = visits;
+    document.getElementById('visitcost-out').textContent = fmt(visitcost);
+    document.getElementById('other-out').textContent = fmt(other);
+    document.getElementById('aP-out').textContent = fmt(aP);
+    document.getElementById('aD-out').textContent = fmt(aD);
+    document.getElementById('bP-out').textContent = fmt(bP);
+    document.getElementById('bD-out').textContent = fmt(bD);
+
+    const totalMedical = visits * visitcost + other;
+    const aPremium = aP * 12;
+    const bPremium = bP * 12;
+    const aMedical = Math.min(totalMedical, aD);
+    const bMedical = Math.min(totalMedical, bD);
+    const aTotal = aPremium + aMedical;
+    const bTotal = bPremium + bMedical;
+    const winner = aTotal <= bTotal ? 'A' : 'B';
+    const savings = Math.abs(aTotal - bTotal);
+
+    document.getElementById('result-box').innerHTML = `
+      <div class="result-row"><span class="result-label">Your estimated medical costs</span><span>${fmt(totalMedical)}</span></div>
+      <div class="result-row"><span class="result-label">Plan A — Annual premiums</span><span>${fmt(aPremium)}</span></div>
+      <div class="result-row"><span class="result-label">Plan A — Out-of-pocket medical</span><span>${fmt(aMedical)}</span></div>
+      <div class="result-row"><span class="result-label">Plan A — Total estimated cost</span><span>${fmt(aTotal)}</span></div>
+      <div class="result-row"><span class="result-label">Plan B — Annual premiums</span><span>${fmt(bPremium)}</span></div>
+      <div class="result-row"><span class="result-label">Plan B — Out-of-pocket medical</span><span>${fmt(bMedical)}</span></div>
+      <div class="result-row"><span class="result-label">Plan B — Total estimated cost</span><span>${fmt(bTotal)}</span></div>
+      <div class="result-row"><span class="result-label">Better value</span><span class="winner">Plan ${winner} saves you ${fmt(savings)}/year</span></div>
+    `;
+  }
+
+  updateCalc();
+</script>
+</body>
+</html>
